@@ -1,0 +1,5 @@
+creds/
+downloads/
+*.exe
+*.msi
+*.iso
