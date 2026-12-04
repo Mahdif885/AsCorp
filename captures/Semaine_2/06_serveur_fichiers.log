@@ -1,0 +1,126 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261203200224
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name:
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 1520
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\06_serveur_fichiers.log
+
+=== 1. Arborescence D:\Partages ===
+D:\Partages cree
+D:\Partages\Commun cree
+D:\Partages\Direction cree
+D:\Partages\Comptabilite cree
+D:\Partages\RH cree
+D:\Partages\Perso cree
+
+=== 2. Permissions NTFS (heritage desactive, groupes DL_* uniquement) ===
+D:\Partages : traversee seule pour les utilisateurs authentifies
+D:\Partages\Commun         : DL_Partage_Commun_R      = ReadAndExecute
+D:\Partages\Commun         : DL_Partage_Commun_RW     = Modify
+D:\Partages\Direction      : DL_Partage_Direction_RW  = Modify
+D:\Partages\Comptabilite   : DL_Partage_Compta_RW     = Modify
+D:\Partages\RH             : DL_Partage_RH_RW         = Modify
+D:\Partages\Perso          : DL_Partage_Perso_RW      = creer son sous-dossier
+
+=== 3. Partages SMB avec enumeration basee sur l'acces (ABE) ===
+\\DC01\Partages -> D:\Partages
+\\DC01\Commun -> D:\Partages\Commun
+\\DC01\Direction -> D:\Partages\Direction
+\\DC01\Comptabilite -> D:\Partages\Comptabilite
+\\DC01\RH -> D:\Partages\RH
+\\DC01\Perso -> D:\Partages\Perso
+
+=== 4. FSRM : quota 500 Mo et filtrage audio/video ===
+Installation FSRM : Success
+Modele de quota AsrCorp_Perso_500Mo cree
+Quota automatique applique a D:\Partages\Perso\*
+Groupe de fichiers AsrCorp_Audio_Video cree (*.mp3, *.mp4, *.avi)
+Filtre de fichiers actif sur D:\Partages
+
+=== Recapitulatif : permissions NTFS ===
+
+Dossier                  Identite                                                          Droits Herite
+-------                  --------                                                          ------ ------
+D:\Partages              NT AUTHORITY\Authenticated Users             ReadAndExecute, Synchronize  False
+D:\Partages              NT AUTHORITY\SYSTEM                                          FullControl  False
+D:\Partages              ASRCORP\Domain Admins                                        FullControl  False
+D:\Partages\Commun       NT AUTHORITY\SYSTEM                                          FullControl  False
+D:\Partages\Commun       ASRCORP\Domain Admins                                        FullControl  False
+D:\Partages\Commun       ASRCORP\DL_Partage_Commun_R                  ReadAndExecute, Synchronize  False
+D:\Partages\Commun       ASRCORP\DL_Partage_Commun_RW                         Modify, Synchronize  False
+D:\Partages\Direction    NT AUTHORITY\SYSTEM                                          FullControl  False
+D:\Partages\Direction    ASRCORP\Domain Admins                                        FullControl  False
+D:\Partages\Direction    ASRCORP\DL_Partage_Direction_RW                      Modify, Synchronize  False
+D:\Partages\Comptabilite NT AUTHORITY\SYSTEM                                          FullControl  False
+D:\Partages\Comptabilite ASRCORP\Domain Admins                                        FullControl  False
+D:\Partages\Comptabilite ASRCORP\DL_Partage_Compta_RW                         Modify, Synchronize  False
+D:\Partages\RH           NT AUTHORITY\SYSTEM                                          FullControl  False
+D:\Partages\RH           ASRCORP\Domain Admins                                        FullControl  False
+D:\Partages\RH           ASRCORP\DL_Partage_RH_RW                             Modify, Synchronize  False
+D:\Partages\Perso        CREATOR OWNER                                                FullControl  False
+D:\Partages\Perso        NT AUTHORITY\SYSTEM                                          FullControl  False
+D:\Partages\Perso        ASRCORP\Domain Admins                                        FullControl  False
+D:\Partages\Perso        ASRCORP\DL_Partage_Perso_RW      AppendData, ReadAndExecute, Synchronize  False
+
+
+=== Recapitulatif : partages ===
+
+Name         Path                     FolderEnumerationMode
+----         ----                     ---------------------
+Commun       D:\Partages\Commun                 AccessBased
+Comptabilite D:\Partages\Comptabilite           AccessBased
+Direction    D:\Partages\Direction              AccessBased
+Partages     D:\Partages                        AccessBased
+Perso        D:\Partages\Perso                  AccessBased
+RH           D:\Partages\RH                     AccessBased
+
+
+=== Recapitulatif : FSRM ===
+
+Path              Template
+----              --------
+D:\Partages\Perso AsrCorp_Perso_500Mo
+
+
+
+Name                Taille (Mo) SoftLimit Seuil (%)
+----                ----------- --------- ---------
+AsrCorp_Perso_500Mo         500     False        85
+
+
+
+Path        Active IncludeGroup
+----        ------ ------------
+D:\Partages   True {AsrCorp_Audio_Video}
+
+
+
+Name                IncludePattern
+----                --------------
+AsrCorp_Audio_Video {*.avi, *.mp3, *.mp4}
+
+
+=== Controles ===
+[OK] 5 dossiers presents sous D:\Partages
+[OK] Heritage desactive sur les 6 dossiers
+[OK] ACL : uniquement des groupes DL_* et des identites systeme (aucun utilisateur, aucun GG_*)
+[OK] 6 partages SMB avec ABE (AccessBased)
+[OK] Quota automatique strict de 500 Mo sur D:\Partages\Perso
+[OK] Filtre actif .mp3/.mp4/.avi sur D:\Partages
+**********************
+Windows PowerShell transcript end
+End time: 20261203200336
+**********************

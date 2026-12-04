@@ -1,0 +1,138 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261202214339
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 6164
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\05_import_utilisateurs.log
+
+=== Import de 12 ligne(s) depuis C:\Users\Administrator\Desktop\scripts\utilisateurs.csv ===
+[OK] h.marchand cree dans OU=Direction
+     h.marchand -> GG_Direction
+[OK] o.kamga cree dans OU=Direction
+     o.kamga -> GG_Direction
+[OK] s.adeyemi cree dans OU=Direction
+     s.adeyemi -> GG_Direction
+[OK] k.benali cree dans OU=Informatique
+     k.benali -> GG_IT
+[OK] n.tchoumi cree dans OU=Informatique
+     n.tchoumi -> GG_IT
+[OK] j.okafor cree dans OU=Informatique
+     j.okafor -> GG_IT
+[OK] c.dubois cree dans OU=Comptabilite
+     c.dubois -> GG_Compta
+[OK] s.nkemelu cree dans OU=Comptabilite
+     s.nkemelu -> GG_Compta
+[OK] a.diallo cree dans OU=Comptabilite
+     a.diallo -> GG_Compta
+[OK] t.lefevre cree dans OU=Ressources_Humaines
+     t.lefevre -> GG_RH
+[OK] g.mbarga cree dans OU=Ressources_Humaines
+     g.mbarga -> GG_RH
+[OK] i.sow cree dans OU=Ressources_Humaines
+     i.sow -> GG_RH
+
+Bilan : 12 cree(s), 0 deja present(s), 0 erreur(s).
+
+=== Recapitulatif : comptes par OU ===
+
+Nom             Login      OU                  Groupes      Actif ChangerMdp
+---             -----      --                  -------      ----- ----------
+Amina Diallo    a.diallo   Comptabilite        GG_Compta     True       True
+Claire Dubois   c.dubois   Comptabilite        GG_Compta     True       True
+Grace Mbarga    g.mbarga   Ressources_Humaines GG_RH         True       True
+Helene Marchand h.marchand Direction           GG_Direction  True       True
+Ibrahim Sow     i.sow      Ressources_Humaines GG_RH         True       True
+Julien Okafor   j.okafor   Informatique        GG_IT         True       True
+Karim Benali    k.benali   Informatique        GG_IT         True       True
+Nadia Tchoumi   n.tchoumi  Informatique        GG_IT         True       True
+Olivier Kamga   o.kamga    Direction           GG_Direction  True       True
+Samuel Nkemelu  s.nkemelu  Comptabilite        GG_Compta     True       True
+Sophie Adeyemi  s.adeyemi  Direction           GG_Direction  True       True
+Thomas Lefevre  t.lefevre  Ressources_Humaines GG_RH         True       True
+
+
+=== Controles ===
+[OK] Aucune ligne du CSV en erreur
+[OK] 12 comptes du CSV presents dans l'annuaire
+[OK] Chaque compte est membre de son groupe GG_*
+[OK] Aucun utilisateur directement dans un DL_* (regle AGDLP)
+**********************
+Windows PowerShell transcript end
+End time: 20261202214345
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261202215618
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 6164
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\05_import_utilisateurs.log
+
+=== Import de 12 ligne(s) depuis C:\Users\Administrator\Desktop\scripts\utilisateurs.csv ===
+[--] h.marchand existe deja : compte non modifie
+[--] o.kamga existe deja : compte non modifie
+[--] s.adeyemi existe deja : compte non modifie
+[--] k.benali existe deja : compte non modifie
+[--] n.tchoumi existe deja : compte non modifie
+[--] j.okafor existe deja : compte non modifie
+[--] c.dubois existe deja : compte non modifie
+[--] s.nkemelu existe deja : compte non modifie
+[--] a.diallo existe deja : compte non modifie
+[--] t.lefevre existe deja : compte non modifie
+[--] g.mbarga existe deja : compte non modifie
+[--] i.sow existe deja : compte non modifie
+
+Bilan : 0 cree(s), 12 deja present(s), 0 erreur(s).
+
+=== Recapitulatif : comptes par OU ===
+
+Nom             Login      OU                  Groupes      Actif ChangerMdp
+---             -----      --                  -------      ----- ----------
+Amina Diallo    a.diallo   Comptabilite        GG_Compta     True       True
+Claire Dubois   c.dubois   Comptabilite        GG_Compta     True      False
+Grace Mbarga    g.mbarga   Ressources_Humaines GG_RH         True       True
+Helene Marchand h.marchand Direction           GG_Direction  True       True
+Ibrahim Sow     i.sow      Ressources_Humaines GG_RH         True       True
+Julien Okafor   j.okafor   Informatique        GG_IT         True       True
+Karim Benali    k.benali   Informatique        GG_IT         True       True
+Nadia Tchoumi   n.tchoumi  Informatique        GG_IT         True       True
+Olivier Kamga   o.kamga    Direction           GG_Direction  True       True
+Samuel Nkemelu  s.nkemelu  Comptabilite        GG_Compta     True       True
+Sophie Adeyemi  s.adeyemi  Direction           GG_Direction  True       True
+Thomas Lefevre  t.lefevre  Ressources_Humaines GG_RH         True       True
+
+
+=== Controles ===
+[OK] Aucune ligne du CSV en erreur
+[OK] 12 comptes du CSV presents dans l'annuaire
+[OK] Chaque compte est membre de son groupe GG_*
+[OK] Aucun utilisateur directement dans un DL_* (regle AGDLP)
+**********************
+Windows PowerShell transcript end
+End time: 20261202215620
+**********************

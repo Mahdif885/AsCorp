@@ -1,0 +1,661 @@
+﻿
+Directory Server Diagnosis
+
+
+Performing initial setup:
+
+   Trying to find home server...
+
+   * Verifying that the local machine DC01, is a Directory Server. 
+   Home Server = DC01
+
+   * Connecting to directory service on server DC01.
+
+   * Identified AD Forest. 
+   Collecting AD specific global data 
+   * Collecting site info.
+
+   Calling ldap_search_init_page(hld,CN=Sites,CN=Configuration,DC=asrcorp,DC=local,LDAP_SCOPE_SUBTREE,(objectCategory=ntDSSiteSettings),.......
+   The previous call succeeded 
+   Iterating through the sites 
+   Looking at base site object: CN=NTDS Site Settings,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local
+   Getting ISTG and options for the site
+   * Identifying all servers.
+
+   Calling ldap_search_init_page(hld,CN=Sites,CN=Configuration,DC=asrcorp,DC=local,LDAP_SCOPE_SUBTREE,(objectClass=ntDSDsa),.......
+   The previous call succeeded....
+   The previous call succeeded
+   Iterating through the list of servers 
+   Getting information for the server CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local 
+   objectGuid obtained
+   InvocationID obtained
+   dnsHostname obtained
+   site info obtained
+   All the info for the server collected
+   * Identifying all NC cross-refs.
+
+   * Found 1 DC(s). Testing 1 of them.
+
+   Done gathering initial info.
+
+
+Doing initial required tests
+
+   
+   Testing server: Default-First-Site-Name\DC01
+
+      Starting test: Connectivity
+
+         * Active Directory LDAP Services Check
+         Determining IP4 connectivity 
+         * Active Directory RPC Services Check
+         ......................... DC01 passed test Connectivity
+
+
+
+Doing primary tests
+
+   
+   Testing server: Default-First-Site-Name\DC01
+
+      Starting test: Advertising
+
+         The DC DC01 is advertising itself as a DC and having a DS.
+         The DC DC01 is advertising as an LDAP server
+         The DC DC01 is advertising as having a writeable directory
+         The DC DC01 is advertising as a Key Distribution Center
+         The DC DC01 is advertising as a time server
+         The DS DC01 is advertising as a GC.
+         ......................... DC01 passed test Advertising
+
+      Test omitted by user request: CheckSecurityError
+
+      Test omitted by user request: CutoffServers
+
+      Starting test: FrsEvent
+
+         * The File Replication Service Event log test 
+         Skip the test because the server is running DFSR.
+
+         ......................... DC01 passed test FrsEvent
+
+      Starting test: DFSREvent
+
+         The DFS Replication Event Log. 
+         There are warning or error events within the last 24 hours after the
+
+         SYSVOL has been shared.  Failing SYSVOL replication problems may cause
+
+         Group Policy problems. 
+         An error event occurred.  EventID: 0xC00017D8
+
+            Time Generated: 11/19/2026   19:50:14
+
+            Event String:
+
+            The DFS Replication service failed to register the WMI providers. Replication is disabled until the problem is resolved. 
+
+             
+
+            Additional Information: 
+
+            Error: 2147749902 (100e)
+
+         An error event occurred.  EventID: 0xC00004B2
+
+            Time Generated: 11/19/2026   19:50:15
+
+            Event String:
+
+            The DFS Replication service failed to contact domain controller  to access configuration information. Replication is stopped. The service will try again during the next configuration polling cycle, which will occur in 60 minutes. This event can be caused by TCP/IP connectivity, firewall, Active Directory Domain Services, or DNS issues. 
+
+             
+
+            Additional Information: 
+
+            Error: 1355 (The specified domain either does not exist or could not be contacted.)
+
+         A warning event occurred.  EventID: 0x80001780
+
+            Time Generated: 11/19/2026   20:02:32
+
+            Event String:
+
+            The DFS Replication service failed to update configuration in Active Directory Domain Services. The service will retry this operation periodically. 
+
+             
+
+            Additional Information: 
+
+            Object Category: msDFSR-LocalSettings 
+
+            Object DN: CN=DFSR-LocalSettings,CN=DC01,OU=Domain Controllers,DC=asrcorp,DC=local 
+
+            Error: 1355 (The specified domain either does not exist or could not be contacted.) 
+
+            Domain Controller:  
+
+            Polling Cycle: 60
+
+         ......................... DC01 failed test DFSREvent
+
+      Starting test: SysVolCheck
+
+         * The File Replication Service SYSVOL ready test 
+         File Replication Service's SYSVOL is ready 
+         ......................... DC01 passed test SysVolCheck
+
+      Starting test: KccEvent
+
+         * The KCC Event log test
+         A warning event occurred.  EventID: 0x80000603
+
+            Time Generated: 11/19/2026   20:01:38
+
+            Event String:
+
+            Active Directory Domain Services could not disable the software-based disk write cache on the following hard disk. 
+
+             
+
+            Hard disk:
+
+            c: 
+
+             
+
+            Data might be lost during system failures.
+
+         A warning event occurred.  EventID: 0x80000BEB
+
+            Time Generated: 11/19/2026   20:01:39
+
+            Event String:
+
+            The directory has been configured to not enforce per-attribute authorization during LDAP add operations. Warning events will be logged, but no requests will be blocked. 
+
+             
+
+            This setting is not secure and should only be used as a temporary troubleshooting step. Please review the suggested mitigations in the link below. 
+
+             
+
+            For more information, please see https://go.microsoft.com/fwlink/?linkid=2174032.
+
+         A warning event occurred.  EventID: 0x80000BEE
+
+            Time Generated: 11/19/2026   20:01:39
+
+            Event String:
+
+            The directory has been configured to allow implicit owner privileges when initially setting or modifying the nTSecurityDescriptor attribute during LDAP add and modify operations. Warning events will be logged, but no requests will be blocked. 
+
+             
+
+            This setting is not secure and should only be used as a temporary troubleshooting step. Please review the suggested mitigations in the link below. 
+
+             
+
+            For more information, please see https://go.microsoft.com/fwlink/?linkid=2174032.
+
+         A warning event occurred.  EventID: 0x80000B46
+
+            Time Generated: 11/19/2026   20:01:50
+
+            Event String:
+
+            The security of this directory server can be significantly enhanced by configuring the server to reject SASL (Negotiate, Kerberos, NTLM, or Digest) LDAP binds that do not request signing (integrity verification) and LDAP simple binds that are performed on a clear text (non-SSL/TLS-encrypted) connection.  Even if no clients are using such binds, configuring the server to reject them will improve the security of this server. 
+
+             
+
+            Some clients may currently be relying on unsigned SASL binds or LDAP simple binds over a non-SSL/TLS connection, and will stop working if this configuration change is made.  To assist in identifying these clients, if such binds occur this directory server will log a summary event once every 24 hours indicating how many such binds occurred.  You are encouraged to configure those clients to not use such binds.  Once no such events are observed for an extended period, it is recommended that you configure the server to reject such binds. 
+
+             
+
+            For more details and information on how to make this configuration change to the server, please see http://go.microsoft.com/fwlink/?LinkID=87923. 
+
+             
+
+            You can enable additional logging to log an event each time a client makes such a bind, including information on which client made the bind.  To do so, please raise the setting for the "LDAP Interface Events" event logging category to level 2 or higher.
+
+         A warning event occurred.  EventID: 0x80000BE1
+
+            Time Generated: 11/19/2026   20:01:50
+
+            Event String:
+
+            The security of this directory server can be significantly enhanced by configuring the server to enforce  validation of Channel Binding Tokens received in LDAP bind requests sent over LDAPS connections. Even if  no clients are issuing LDAP bind requests over LDAPS, configuring the server to validate Channel Binding  Tokens will improve the security of this server. 
+
+             
+
+            For more details and information on how to make this configuration change to the server, please see https://go.microsoft.com/fwlink/?linkid=2102405.
+
+         A warning event occurred.  EventID: 0x80000734
+
+            Time Generated: 11/19/2026   20:02:35
+
+            Event String:
+
+            The local domain controller could not connect with the following domain controller hosting the following directory partition to resolve distinguished names. 
+
+             
+
+            Domain controller:
+
+             
+
+            Directory partition:
+
+            asrcorp.local 
+
+             
+
+            Additional Data 
+
+            Error value:
+
+            1355 The specified domain either does not exist or could not be contacted. 
+
+            Internal ID:
+
+            320165a
+
+         Found no KCC errors in "Directory Service" Event log in the last 15 minutes.
+         ......................... DC01 passed test KccEvent
+
+      Starting test: KnowsOfRoleHolders
+
+         Role Schema Owner = CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local
+         Role Domain Owner = CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local
+         Role PDC Owner = CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local
+         Role Rid Owner = CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local
+         Role Infrastructure Update Owner = CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local
+         ......................... DC01 passed test KnowsOfRoleHolders
+
+      Starting test: MachineAccount
+
+         Checking machine account for DC DC01 on DC DC01.
+         * SPN found :LDAP/DC01.asrcorp.local/asrcorp.local
+         * SPN found :LDAP/DC01.asrcorp.local
+         * SPN found :LDAP/DC01
+         * SPN found :LDAP/DC01.asrcorp.local/ASRCORP
+         * SPN found :LDAP/7707cb02-e955-4b41-a4d3-bd2303fb8c60._msdcs.asrcorp.local
+         * SPN found :E3514235-4B06-11D1-AB04-00C04FC2DCD2/7707cb02-e955-4b41-a4d3-bd2303fb8c60/asrcorp.local
+         * SPN found :HOST/DC01.asrcorp.local/asrcorp.local
+         * SPN found :HOST/DC01.asrcorp.local
+         * SPN found :HOST/DC01
+         * SPN found :HOST/DC01.asrcorp.local/ASRCORP
+         * SPN found :GC/DC01.asrcorp.local/asrcorp.local
+         ......................... DC01 passed test MachineAccount
+
+      Starting test: NCSecDesc
+
+         * Security Permissions check for all NC's on DC DC01.
+         * Security Permissions Check for
+
+           DC=ForestDnsZones,DC=asrcorp,DC=local
+            (NDNC,Version 3)
+         * Security Permissions Check for
+
+           DC=DomainDnsZones,DC=asrcorp,DC=local
+            (NDNC,Version 3)
+         * Security Permissions Check for
+
+           CN=Schema,CN=Configuration,DC=asrcorp,DC=local
+            (Schema,Version 3)
+         * Security Permissions Check for
+
+           CN=Configuration,DC=asrcorp,DC=local
+            (Configuration,Version 3)
+         * Security Permissions Check for
+
+           DC=asrcorp,DC=local
+            (Domain,Version 3)
+         ......................... DC01 passed test NCSecDesc
+
+      Starting test: NetLogons
+
+         * Network Logons Privileges Check
+         Verified share \\DC01\netlogon
+         Verified share \\DC01\sysvol
+         ......................... DC01 passed test NetLogons
+
+      Starting test: ObjectsReplicated
+
+         DC01 is in domain DC=asrcorp,DC=local
+         Checking for CN=DC01,OU=Domain Controllers,DC=asrcorp,DC=local in domain DC=asrcorp,DC=local on 1 servers
+            Object is up-to-date on all servers.
+         Checking for CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local in domain CN=Configuration,DC=asrcorp,DC=local on 1 servers
+            Object is up-to-date on all servers.
+         ......................... DC01 passed test ObjectsReplicated
+
+      Test omitted by user request: OutboundSecureChannels
+
+      Starting test: Replications
+
+         * Replications Check
+         * Replication Latency Check
+         ......................... DC01 passed test Replications
+
+      Starting test: RidManager
+
+         * Available RID Pool for the Domain is 1600 to 1073741823
+         * DC01.asrcorp.local is the RID Master
+         * DsBind with RID Master was successful
+         * rIDAllocationPool is 1100 to 1599
+         * rIDPreviousAllocationPool is 1100 to 1599
+         * rIDNextRID: 1102
+         ......................... DC01 passed test RidManager
+
+      Starting test: Services
+
+         * Checking Service: EventSystem
+         * Checking Service: RpcSs
+         * Checking Service: NTDS
+         * Checking Service: DnsCache
+         * Checking Service: DFSR
+         * Checking Service: IsmServ
+         * Checking Service: kdc
+         * Checking Service: SamSs
+         * Checking Service: LanmanServer
+         * Checking Service: LanmanWorkstation
+         * Checking Service: w32time
+         * Checking Service: NETLOGON
+         ......................... DC01 passed test Services
+
+      Starting test: SystemLog
+
+         * The System Event log test
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 11/19/2026   19:36:15
+
+            Event String:
+
+            Name resolution for the name settings-win.data.microsoft.com timed out after none of the configured DNS servers responded.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 11/19/2026   19:36:22
+
+            Event String:
+
+            Name resolution for the name slscr.update.microsoft.com timed out after none of the configured DNS servers responded.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 11/19/2026   19:36:23
+
+            Event String:
+
+            Name resolution for the name umwatson.events.data.microsoft.com timed out after none of the configured DNS servers responded.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 11/19/2026   19:45:59
+
+            Event String:
+
+            Name resolution for the name umwatson.events.data.microsoft.com timed out after none of the configured DNS servers responded.
+
+         A warning event occurred.  EventID: 0x00000086
+
+            Time Generated: 11/19/2026   19:46:25
+
+            Event String:
+
+            NtpClient was unable to set a manual peer to use as a time source because of DNS resolution error on 'time.windows.com,0x8'. NtpClient will try again in 15 minutes and double the reattempt interval thereafter. The error was: No such host is known. (0x80072AF9)
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 11/19/2026   20:00:05
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 11/19/2026   20:00:05
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 11/19/2026   20:00:05
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 11/19/2026   20:01:38
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 11/19/2026   20:01:38
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x80040022
+
+            Time Generated: 11/19/2026   20:01:38
+
+            Event String:
+
+            The driver disabled the write cache on device \Device\Harddisk0\DR0.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 11/19/2026   20:01:43
+
+            Event String:
+
+            Name resolution for the name _ldap._tcp.dc._msdcs.asrcorp.local. timed out after none of the configured DNS servers responded.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 11/19/2026   20:01:45
+
+            Event String:
+
+            Name resolution for the name wpad timed out after none of the configured DNS servers responded.
+
+         A warning event occurred.  EventID: 0x000727AA
+
+            Time Generated: 11/19/2026   20:02:08
+
+            Event String:
+
+            The WinRM service failed to create the following SPNs: WSMAN/DC01.asrcorp.local; WSMAN/DC01. 
+
+            
+
+             Additional Data 
+
+             The error received was 1355: %%1355.
+
+            
+
+             User Action 
+
+             The SPNs can be created by an administrator using setspn.exe utility.
+
+         A warning event occurred.  EventID: 0x0000000C
+
+            Time Generated: 11/19/2026   20:02:31
+
+            Event String:
+
+            Time Provider NtpClient: This machine is configured to use the domain hierarchy to determine its time source, but it is the AD PDC emulator for the domain at the root of the forest, so there is no machine above it in the domain hierarchy to use as a time source. It is recommended that you either configure a reliable time service in the root domain, or manually configure the AD PDC to synchronize with an external time source. Otherwise, this machine will function as the authoritative time source in the domain hierarchy. If an external time source is not configured or used for this computer, you may choose to disable the NtpClient.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 11/19/2026   20:05:44
+
+            Event String:
+
+            Name resolution for the name settings-win.data.microsoft.com timed out after none of the configured DNS servers responded.
+
+         A warning event occurred.  EventID: 0x00002720
+
+            Time Generated: 11/19/2026   20:06:21
+
+            Event String:
+
+            The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID 
+
+            {21B896BF-008D-4D01-A27B-26061B960DD7}
+
+             and APPID 
+
+            {03E09F3B-DCE4-44FE-A9CF-82D050827E1C}
+
+             to the user ASRCORP\Administrator SID (S-1-5-21-1078073539-1353526240-1657566086-500) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services administrative tool.
+
+         A warning event occurred.  EventID: 0x000003F6
+
+            Time Generated: 11/19/2026   20:06:27
+
+            Event String:
+
+            Name resolution for the name umwatson.events.data.microsoft.com timed out after none of the configured DNS servers responded.
+
+         Found no errors in "System" Event log in the last 60 minutes.
+         ......................... DC01 passed test SystemLog
+
+      Test omitted by user request: Topology
+
+      Test omitted by user request: VerifyEnterpriseReferences
+
+      Starting test: VerifyReferences
+
+         The system object reference (serverReference)
+
+         CN=DC01,OU=Domain Controllers,DC=asrcorp,DC=local and backlink on
+
+         CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local
+
+         are correct. 
+         The system object reference (serverReferenceBL)
+
+         CN=DC01,CN=Topology,CN=Domain System Volume,CN=DFSR-GlobalSettings,CN=System,DC=asrcorp,DC=local
+
+         and backlink on
+
+         CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=asrcorp,DC=local
+
+         are correct. 
+         The system object reference (msDFSR-ComputerReferenceBL)
+
+         CN=DC01,CN=Topology,CN=Domain System Volume,CN=DFSR-GlobalSettings,CN=System,DC=asrcorp,DC=local
+
+         and backlink on CN=DC01,OU=Domain Controllers,DC=asrcorp,DC=local are
+
+         correct. 
+         ......................... DC01 passed test VerifyReferences
+
+      Test omitted by user request: VerifyReplicas
+
+   
+      Test omitted by user request: DNS
+
+      Test omitted by user request: DNS
+
+   
+   Running partition tests on : ForestDnsZones
+
+      Starting test: CheckSDRefDom
+
+         ......................... ForestDnsZones passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... ForestDnsZones passed test
+
+         CrossRefValidation
+
+   
+   Running partition tests on : DomainDnsZones
+
+      Starting test: CheckSDRefDom
+
+         ......................... DomainDnsZones passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... DomainDnsZones passed test
+
+         CrossRefValidation
+
+   
+   Running partition tests on : Schema
+
+      Starting test: CheckSDRefDom
+
+         ......................... Schema passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... Schema passed test CrossRefValidation
+
+   
+   Running partition tests on : Configuration
+
+      Starting test: CheckSDRefDom
+
+         ......................... Configuration passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... Configuration passed test CrossRefValidation
+
+   
+   Running partition tests on : asrcorp
+
+      Starting test: CheckSDRefDom
+
+         ......................... asrcorp passed test CheckSDRefDom
+
+      Starting test: CrossRefValidation
+
+         ......................... asrcorp passed test CrossRefValidation
+
+   
+   Running enterprise tests on : asrcorp.local
+
+      Test omitted by user request: DNS
+
+      Test omitted by user request: DNS
+
+      Starting test: LocatorCheck
+
+         GC Name: \\DC01.asrcorp.local
+
+         Locator Flags: 0xe003f3fd
+         PDC Name: \\DC01.asrcorp.local
+         Locator Flags: 0xe003f3fd
+         Time Server Name: \\DC01.asrcorp.local
+         Locator Flags: 0xe003f3fd
+         Preferred Time Server Name: \\DC01.asrcorp.local
+         Locator Flags: 0xe003f3fd
+         KDC Name: \\DC01.asrcorp.local
+         Locator Flags: 0xe003f3fd
+         ......................... asrcorp.local passed test LocatorCheck
+
+      Starting test: Intersite
+
+         Skipping site Default-First-Site-Name, this site is outside the scope
+
+         provided by the command line arguments provided. 
+         ......................... asrcorp.local passed test Intersite
+

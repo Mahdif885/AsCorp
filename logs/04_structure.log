@@ -1,0 +1,109 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261202213046
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 3408
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\04_structure.log
+
+=== 1. Unites d'organisation ===
+OU=Direction creee
+OU=Informatique creee
+OU=Comptabilite creee
+OU=Ressources_Humaines creee
+OU=Ordinateurs creee
+OU=Groupes creee
+OU=Serveurs creee
+
+=== 2. Groupes globaux (metiers) ===
+GG_Direction cree (Global, Securite)
+GG_IT cree (Global, Securite)
+GG_Compta cree (Global, Securite)
+GG_RH cree (Global, Securite)
+
+=== 3. Groupes de domaine local (ressources) ===
+DL_Partage_Commun_R cree (DomainLocal, Securite)
+DL_Partage_Commun_RW cree (DomainLocal, Securite)
+DL_Partage_Direction_RW cree (DomainLocal, Securite)
+DL_Partage_Compta_RW cree (DomainLocal, Securite)
+DL_Partage_RH_RW cree (DomainLocal, Securite)
+DL_Partage_Perso_RW cree (DomainLocal, Securite)
+
+=== 4. Imbrication des groupes globaux dans les groupes de domaine local ===
+GG_Direction -> DL_Partage_Commun_R
+GG_IT -> DL_Partage_Commun_R
+GG_Compta -> DL_Partage_Commun_R
+GG_RH -> DL_Partage_Commun_R
+GG_Direction -> DL_Partage_Commun_RW
+GG_IT -> DL_Partage_Commun_RW
+GG_Direction -> DL_Partage_Direction_RW
+GG_Compta -> DL_Partage_Compta_RW
+GG_RH -> DL_Partage_RH_RW
+GG_Direction -> DL_Partage_Perso_RW
+GG_IT -> DL_Partage_Perso_RW
+GG_Compta -> DL_Partage_Perso_RW
+GG_RH -> DL_Partage_Perso_RW
+
+=== 5. Rangement du poste CLIENT01 ===
+CLIENT01 deplace de CN=Computers vers OU=Ordinateurs
+
+=== Recapitulatif : OU ===
+
+Name                Description
+----                -----------
+Comptabilite        Collaborateurs financiers et gestionnaires de paie
+Direction           Comptes des directeurs et cadres dirigeants
+Domain Controllers  Default container for domain controllers
+Groupes             Groupes de securite (GG_*) et de ressources (DL_*)
+Informatique        Comptes des administrateurs systeme et techniciens support
+Ordinateurs         Postes de travail membres du domaine
+Ressources_Humaines Personnel de gestion du personnel et du recrutement
+Serveurs            Serveurs membres
+
+
+=== Recapitulatif : groupes de OU=Groupes ===
+
+Name                     GroupScope GroupCategory
+----                     ---------- -------------
+DL_Partage_Commun_R     DomainLocal      Security
+DL_Partage_Commun_RW    DomainLocal      Security
+DL_Partage_Compta_RW    DomainLocal      Security
+DL_Partage_Direction_RW DomainLocal      Security
+DL_Partage_Perso_RW     DomainLocal      Security
+DL_Partage_RH_RW        DomainLocal      Security
+GG_Compta                    Global      Security
+GG_Direction                 Global      Security
+GG_IT                        Global      Security
+GG_RH                        Global      Security
+
+
+=== Recapitulatif : AGDLP (qui est dans quel DL) ===
+DL_Partage_Commun_R        <- GG_Compta, GG_Direction, GG_IT, GG_RH
+DL_Partage_Commun_RW       <- GG_Direction, GG_IT
+DL_Partage_Direction_RW    <- GG_Direction
+DL_Partage_Compta_RW       <- GG_Compta
+DL_Partage_RH_RW           <- GG_RH
+DL_Partage_Perso_RW        <- GG_Compta, GG_Direction, GG_IT, GG_RH
+
+=== Controles ===
+[OK] 7 OU presentes a la racine du domaine
+[OK] 4 groupes globaux GG_* dans OU=Groupes
+[OK] 6 groupes de domaine local DL_* dans OU=Groupes
+[OK] Aucun utilisateur directement dans un DL_* (regle AGDLP)
+[OK] CLIENT01 dans OU=Ordinateurs
+**********************
+Windows PowerShell transcript end
+End time: 20261202213050
+**********************

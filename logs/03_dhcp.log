@@ -1,0 +1,62 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261119202657
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4652
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\03_dhcp.log
+Installation du role DHCP : Success
+WARNING: Waiting for service 'DHCP Server (DHCPServer)' to start...
+WARNING: Waiting for service 'DHCP Server (DHCPServer)' to start...
+Serveur DHCP DC01.asrcorp.local autorise dans Active Directory
+Etendue LAN-AD creee (192.168.20.100 - 192.168.20.200)
+Exclusion 192.168.20.1 - 192.168.20.99 ajoutee
+Options : 003 routeur 192.168.20.1, 006 DNS 192.168.20.10, 015 domaine asrcorp.local
+
+=== Serveurs DHCP autorises dans AD ===
+
+DnsName            IPAddress
+-------            ---------
+dc01.asrcorp.local 192.168.20.10
+
+
+=== Etendue ===
+
+ScopeId      Name   StartRange     EndRange       SubnetMask    State  LeaseDuration
+-------      ----   ----------     --------       ----------    -----  -------------
+192.168.20.0 LAN-AD 192.168.20.100 192.168.20.200 255.255.255.0 Active 8.00:00:00
+
+
+=== Exclusions ===
+
+ScopeId      StartRange   EndRange
+-------      ----------   --------
+192.168.20.0 192.168.20.1 192.168.20.99
+
+
+=== Options de l'etendue ===
+
+OptionId Name            Value
+-------- ----            -----
+      51 Lease           {691200}
+      15 DNS Domain Name {asrcorp.local}
+       3 Router          {192.168.20.1}
+       6 DNS Servers     {192.168.20.10}
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261119203312
+**********************

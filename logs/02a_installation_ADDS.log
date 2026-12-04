@@ -1,0 +1,28 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261119194755
+Username: DC01\Administrator
+RunAs User: DC01\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 2872
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\02a_installation_ADDS.log
+Prerequis OK : DC01, 192.168.20.10 statique, DNS 127.0.0.1
+Installation AD DS : Success
+
+Mot de passe DSRM (mode de restauration des services d'annuaire).
+10 caracteres minimum, majuscule + minuscule + chiffre + symbole. A noter dans le fichier d'identifiants.
+**********************
+Windows PowerShell transcript end
+End time: 20261119195653
+**********************

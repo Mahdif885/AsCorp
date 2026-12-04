@@ -1,0 +1,210 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261203203749
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 5792
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\07_gpo_creation.log
+
+=== 1. Fichiers sources dans NETLOGON ===
+Fond d'ecran copie : \\asrcorp.local\NETLOGON\asrcorp_wallpaper.jpg
+Package copie : \\asrcorp.local\NETLOGON\Logiciels\7z2606-x64.msi
+
+=== 2. Creation des GPO ===
+GPO_Securite_MotsDePasse creee
+GPO_Environnement_Bureau creee
+GPO_Mappage_Lecteurs creee
+GPO_Restriction_PanneauConfig creee
+GPO_Redirection_Dossiers creee
+GPO_Securite_Peripheriques creee
+GPO_Deploiement_Logiciel creee
+GPO_Banniere_Connexion creee
+
+=== 3. Liaison des GPO a leurs cibles ===
+GPO_Securite_MotsDePasse -> DC=asrcorp,DC=local
+GPO_Environnement_Bureau -> OU=Direction,DC=asrcorp,DC=local
+GPO_Environnement_Bureau -> OU=Informatique,DC=asrcorp,DC=local
+GPO_Environnement_Bureau -> OU=Comptabilite,DC=asrcorp,DC=local
+GPO_Environnement_Bureau -> OU=Ressources_Humaines,DC=asrcorp,DC=local
+GPO_Mappage_Lecteurs -> OU=Direction,DC=asrcorp,DC=local
+GPO_Mappage_Lecteurs -> OU=Informatique,DC=asrcorp,DC=local
+GPO_Mappage_Lecteurs -> OU=Comptabilite,DC=asrcorp,DC=local
+GPO_Mappage_Lecteurs -> OU=Ressources_Humaines,DC=asrcorp,DC=local
+GPO_Restriction_PanneauConfig -> OU=Comptabilite,DC=asrcorp,DC=local
+GPO_Redirection_Dossiers -> OU=Direction,DC=asrcorp,DC=local
+GPO_Redirection_Dossiers -> OU=Informatique,DC=asrcorp,DC=local
+GPO_Redirection_Dossiers -> OU=Comptabilite,DC=asrcorp,DC=local
+GPO_Redirection_Dossiers -> OU=Ressources_Humaines,DC=asrcorp,DC=local
+GPO_Securite_Peripheriques -> OU=Ordinateurs,DC=asrcorp,DC=local
+GPO_Deploiement_Logiciel -> OU=Ordinateurs,DC=asrcorp,DC=local
+GPO_Banniere_Connexion -> DC=asrcorp,DC=local
+GPO_Securite_MotsDePasse placee en ordre 1 sur le domaine (prioritaire sur Default Domain Policy)
+
+=== 4. Parametres des GPO 2, 4, 6 et 8 ===
+GPO_Environnement_Bureau (utilisateur)
+  HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System\Wallpaper = \\asrcorp.local\NETLOGON\asrcorp_wallpaper.jpg
+  HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System\WallpaperStyle = 4
+  HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaveActive = 1
+  HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaveTimeOut = 600
+  HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaverIsSecure = 1
+  HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop\SCRNSAVE.EXE = scrnsave.scr
+GPO_Restriction_PanneauConfig (utilisateur)
+  HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\NoControlPanel = 1
+GPO_Securite_Peripheriques (ordinateur)
+  HKLM\Software\Policies\Microsoft\Windows\RemovableStorageDevices\Deny_All = 1
+GPO_Banniere_Connexion (ordinateur)
+  HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\legalnoticecaption = AsrCorp - Acces reserve
+  HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\legalnoticetext = Ce systeme d'information est la propriete d'AsrCorp. Son usage est strictement professionnel et reserve aux personnes autorisees. Les connexions et les activites sont journalisees et peuvent etre controlees. Tout acces non autorise est interdit et passible de poursuites.
+
+=== Recapitulatif : GPO liees par cible ===
+
+Cible                  Ordre GPO                           Active
+-----                  ----- ---                           ------
+Domaine                    1 GPO_Securite_MotsDePasse        True
+Domaine                    2 Default Domain Policy           True
+Domaine                    3 GPO_Banniere_Connexion          True
+OU=Direction               1 GPO_Environnement_Bureau        True
+OU=Direction               2 GPO_Mappage_Lecteurs            True
+OU=Direction               3 GPO_Redirection_Dossiers        True
+OU=Informatique            1 GPO_Environnement_Bureau        True
+OU=Informatique            2 GPO_Mappage_Lecteurs            True
+OU=Informatique            3 GPO_Redirection_Dossiers        True
+OU=Comptabilite            1 GPO_Environnement_Bureau        True
+OU=Comptabilite            2 GPO_Mappage_Lecteurs            True
+OU=Comptabilite            3 GPO_Restriction_PanneauConfig   True
+OU=Comptabilite            4 GPO_Redirection_Dossiers        True
+OU=Ressources_Humaines     1 GPO_Environnement_Bureau        True
+OU=Ressources_Humaines     2 GPO_Mappage_Lecteurs            True
+OU=Ressources_Humaines     3 GPO_Redirection_Dossiers        True
+OU=Ordinateurs             1 GPO_Securite_Peripheriques      True
+OU=Ordinateurs             2 GPO_Deploiement_Logiciel        True
+
+
+=== Controles ===
+[OK] 8 GPO du cahier des charges presentes
+[OK] Chaque GPO est liee a toutes ses cibles (17 liaisons)
+[OK] GPO_Securite_MotsDePasse en ordre 1 sur le domaine
+[OK] Fond d'ecran present dans NETLOGON
+[OK] Package 7-Zip .msi present dans NETLOGON\Logiciels
+[OK] Parametres de registre ecrits dans les GPO 2, 4, 6 et 8
+**********************
+Windows PowerShell transcript end
+End time: 20261203203806
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261203204143
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 5792
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\07_gpo_creation.log
+
+=== 1. Fichiers sources dans NETLOGON ===
+Fond d'ecran copie : \\asrcorp.local\NETLOGON\asrcorp_wallpaper.jpg
+Package copie : \\asrcorp.local\NETLOGON\Logiciels\7z2606-x64.msi
+
+=== 2. Creation des GPO ===
+GPO_Securite_MotsDePasse existe deja
+GPO_Environnement_Bureau existe deja
+GPO_Mappage_Lecteurs existe deja
+GPO_Restriction_PanneauConfig existe deja
+GPO_Redirection_Dossiers existe deja
+GPO_Securite_Peripheriques existe deja
+GPO_Deploiement_Logiciel existe deja
+GPO_Banniere_Connexion existe deja
+
+=== 3. Liaison des GPO a leurs cibles ===
+GPO_Securite_MotsDePasse deja liee a DC=asrcorp,DC=local
+GPO_Environnement_Bureau deja liee a OU=Direction,DC=asrcorp,DC=local
+GPO_Environnement_Bureau deja liee a OU=Informatique,DC=asrcorp,DC=local
+GPO_Environnement_Bureau deja liee a OU=Comptabilite,DC=asrcorp,DC=local
+GPO_Environnement_Bureau deja liee a OU=Ressources_Humaines,DC=asrcorp,DC=local
+GPO_Mappage_Lecteurs deja liee a OU=Direction,DC=asrcorp,DC=local
+GPO_Mappage_Lecteurs deja liee a OU=Informatique,DC=asrcorp,DC=local
+GPO_Mappage_Lecteurs deja liee a OU=Comptabilite,DC=asrcorp,DC=local
+GPO_Mappage_Lecteurs deja liee a OU=Ressources_Humaines,DC=asrcorp,DC=local
+GPO_Restriction_PanneauConfig deja liee a OU=Comptabilite,DC=asrcorp,DC=local
+GPO_Redirection_Dossiers deja liee a OU=Direction,DC=asrcorp,DC=local
+GPO_Redirection_Dossiers deja liee a OU=Informatique,DC=asrcorp,DC=local
+GPO_Redirection_Dossiers deja liee a OU=Comptabilite,DC=asrcorp,DC=local
+GPO_Redirection_Dossiers deja liee a OU=Ressources_Humaines,DC=asrcorp,DC=local
+GPO_Securite_Peripheriques deja liee a OU=Ordinateurs,DC=asrcorp,DC=local
+GPO_Deploiement_Logiciel deja liee a OU=Ordinateurs,DC=asrcorp,DC=local
+GPO_Banniere_Connexion deja liee a DC=asrcorp,DC=local
+GPO_Securite_MotsDePasse placee en ordre 1 sur le domaine (prioritaire sur Default Domain Policy)
+
+=== 4. Parametres des GPO 2, 4, 6 et 8 ===
+GPO_Environnement_Bureau (utilisateur)
+  HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System\Wallpaper = \\asrcorp.local\NETLOGON\asrcorp_wallpaper.jpg
+  HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System\WallpaperStyle = 4
+  HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaveActive = 1
+  HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaveTimeOut = 600
+  HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaverIsSecure = 1
+  HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop\SCRNSAVE.EXE = scrnsave.scr
+GPO_Restriction_PanneauConfig (utilisateur)
+  HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\NoControlPanel = 1
+GPO_Securite_Peripheriques (ordinateur)
+  HKLM\Software\Policies\Microsoft\Windows\RemovableStorageDevices\Deny_All = 1
+GPO_Banniere_Connexion (ordinateur)
+  HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\legalnoticecaption = AsrCorp - Acces reserve
+  HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\legalnoticetext = Ce systeme d'information est la propriete d'AsrCorp. Son usage est strictement professionnel et reserve aux personnes autorisees. Les connexions et les activites sont journalisees et peuvent etre controlees. Tout acces non autorise est interdit et passible de poursuites.
+
+=== Recapitulatif : GPO liees par cible ===
+
+Cible                  Ordre GPO                           Active
+-----                  ----- ---                           ------
+Domaine                    1 GPO_Securite_MotsDePasse        True
+Domaine                    2 Default Domain Policy           True
+Domaine                    3 GPO_Banniere_Connexion          True
+OU=Direction               1 GPO_Environnement_Bureau        True
+OU=Direction               2 GPO_Mappage_Lecteurs            True
+OU=Direction               3 GPO_Redirection_Dossiers        True
+OU=Informatique            1 GPO_Environnement_Bureau        True
+OU=Informatique            2 GPO_Mappage_Lecteurs            True
+OU=Informatique            3 GPO_Redirection_Dossiers        True
+OU=Comptabilite            1 GPO_Environnement_Bureau        True
+OU=Comptabilite            2 GPO_Mappage_Lecteurs            True
+OU=Comptabilite            3 GPO_Restriction_PanneauConfig   True
+OU=Comptabilite            4 GPO_Redirection_Dossiers        True
+OU=Ressources_Humaines     1 GPO_Environnement_Bureau        True
+OU=Ressources_Humaines     2 GPO_Mappage_Lecteurs            True
+OU=Ressources_Humaines     3 GPO_Redirection_Dossiers        True
+OU=Ordinateurs             1 GPO_Securite_Peripheriques      True
+OU=Ordinateurs             2 GPO_Deploiement_Logiciel        True
+
+
+=== Controles ===
+[OK] 8 GPO du cahier des charges presentes
+[OK] Chaque GPO est liee a toutes ses cibles (17 liaisons)
+[OK] GPO_Securite_MotsDePasse en ordre 1 sur le domaine
+[OK] Fond d'ecran present dans NETLOGON
+[OK] Package 7-Zip .msi present dans NETLOGON\Logiciels
+[OK] Parametres de registre ecrits dans les GPO 2, 4, 6 et 8
+**********************
+Windows PowerShell transcript end
+End time: 20261203204149
+**********************

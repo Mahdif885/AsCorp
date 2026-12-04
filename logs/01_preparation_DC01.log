@@ -1,0 +1,29 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261117145602
+Username: WIN-0CNLLA8EF06\Administrator
+RunAs User: WIN-0CNLLA8EF06\Administrator
+Configuration Name: 
+Machine: WIN-0CNLLA8EF06 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4468
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\01_preparation_DC01.log
+Lecteur optique deplace sur R:
+Disque 1 formate en D: (Partages)
+Disque 2 formate en E: (Sauvegardes)
+IP 192.168.20.10/24, passerelle 192.168.20.1, DNS 127.0.0.1 sur 'Ethernet'
+Fuseau horaire : (UTC+01:00) West Central Africa
+Bureau a distance active
+**********************
+Windows PowerShell transcript end
+End time: 20261117235649
+**********************

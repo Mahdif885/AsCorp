@@ -1,0 +1,101 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261202204452
+Username: DESKTOP-O8K8525\AdminLocal
+RunAs User: DESKTOP-O8K8525\AdminLocal
+Configuration Name: 
+Machine: DESKTOP-O8K8525 (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 5772
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\03b_jonction_CLIENT01.log
+
+=== Prerequis reseau et DNS ===
+[OK] Adresse IP dans 192.168.20.0/24 (bail DHCP)
+[OK] Serveur DNS du poste = 192.168.20.10
+[OK] DC01 joignable (ping 192.168.20.10)
+[OK] SRV _ldap._tcp.dc._msdcs.asrcorp.local resolu
+
+=== Ecart d'horloge avec DC01 ===
+[OK] Ecart d'horloge = -29.7459683 s (limite Kerberos : 300 s)
+
+=== Jonction au domaine asrcorp.local ===
+Saisir le mot de passe de ASRCORP\Administrator dans la fenetre qui s'ouvre.
+PS>TerminatingError(Add-Computer): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Computer 'DESKTOP-O8K8525' failed to join domain 'asrcorp.local' from its current workgroup 'WORKGROUP' with following error message: The user name or password is incorrect."
+>> TerminatingError(Add-Computer): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Computer 'DESKTOP-O8K8525' failed to join domain 'asrcorp.local' from its current workgroup 'WORKGROUP' with following error message: The user name or password is incorrect."
+>> TerminatingError(Add-Computer): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Computer 'DESKTOP-O8K8525' failed to join domain 'asrcorp.local' from its current workgroup 'WORKGROUP' with following error message: The user name or password is incorrect."
+The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Computer 'DESKTOP-O8K8525' failed to join domain 'asrcorp.local' from its current workgroup 'WORKGROUP' with following error message: The user name or password is incorrect.
+Add-Computer : Computer 'DESKTOP-O8K8525' failed to join domain 'asrcorp.local' from its current workgroup 'WORKGROUP'
+with following error message: The user name or password is incorrect.
+At C:\Users\AdminLocal\Desktop\scripts\03b_jonction_CLIENT01.ps1:106 char:1
++ Add-Computer @parametres
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (DESKTOP-O8K8525:String) [Add-Computer], InvalidOperationException
+    + FullyQualifiedErrorId : FailToJoinDomainFromWorkgroup,Microsoft.PowerShell.Commands.AddComputerCommand
+
+PS C:\Users\AdminLocal\Desktop\scripts> Set-ExecutionPolicy -Scope Process Bypass -Force
+.\03b_jonction_CLIENT01.ps1
+Transcript started, output file is C:\Logs\03b_jonction_CLIENT01.log
+
+=== Prerequis reseau et DNS ===
+[OK] Adresse IP dans 192.168.20.0/24 (bail DHCP)
+[OK] Serveur DNS du poste = 192.168.20.10
+[OK] DC01 joignable (ping 192.168.20.10)
+[OK] SRV _ldap._tcp.dc._msdcs.asrcorp.local resolu
+
+=== Ecart d'horloge avec DC01 ===
+[OK] Ecart d'horloge = -30.8354744 s (limite Kerberos : 300 s)
+
+=== Jonction au domaine asrcorp.local ===
+Saisir le mot de passe de ASRCORP\Administrator dans la fenetre qui s'ouvre.
+WARNING: The changes will take effect after you restart the computer DESKTOP-O8K8525.
+[OK] Poste joint a asrcorp.local sous le nom CLIENT01
+Transcript stopped, output file is C:\Logs\03b_jonction_CLIENT01.log
+Redemarrage dans 10 secondes. Ensuite : ouvrir une session, relancer ce script pour les verifications.
+**********************
+Windows PowerShell transcript start
+Start time: 20261202212019
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: CLIENT01 (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 8016
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\03b_jonction_CLIENT01.log
+
+=== Poste deja membre de asrcorp.local : verifications ===
+Nom du poste : CLIENT01    Session : asrcorp\administrator
+[OK] Nom du poste = CLIENT01
+[OK] Canal securise avec le domaine (Test-ComputerSecureChannel)
+           DC: \\DC01.asrcorp.local
+      Address: \\192.168.20.10
+     Dom Guid: d1c18265-1bbc-4e07-9a08-3c15c223faca
+     Dom Name: asrcorp.local
+  Forest Name: asrcorp.local
+ Dc Site Name: Default-First-Site-Name
+Our Site Name: Default-First-Site-Name
+        Flags: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST
+The command completed successfully
+[OK] Controleur de domaine localise (nltest /dsgetdc)
+Source de temps (attendu : DC01.asrcorp.local) : DC01.asrcorp.local
+**********************
+Windows PowerShell transcript end
+End time: 20261202212020
+**********************

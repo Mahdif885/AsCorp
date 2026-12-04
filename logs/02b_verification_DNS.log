@@ -1,0 +1,100 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261119201532
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4652
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\02b_verification_DNS.log
+
+=== Services de l'annuaire ===
+[OK] Service NTDS (Active Directory Domain Services) : Running
+[OK] Service DNS (DNS Server) : Running
+[OK] Service Netlogon (Netlogon) : Running
+[OK] Service Kdc (Kerberos Key Distribution Center) : Running
+
+=== Partages SYSVOL et NETLOGON ===
+[OK] Partage SYSVOL
+[OK] Partage NETLOGON
+
+Name     Path
+----     ----
+NETLOGON C:\Windows\SYSVOL\sysvol\asrcorp.local\SCRIPTS
+SYSVOL   C:\Windows\SYSVOL\sysvol
+
+
+
+=== Zone de recherche inversee ===
+Zone 20.168.192.in-addr.arpa creee (integree AD, replication foret, mises a jour securisees)
+Enregistrement PTR 192.168.20.10 -> DC01.asrcorp.local ajoute
+
+ZoneName                ZoneType IsDsIntegrated IsReverseLookupZone
+--------                -------- -------------- -------------------
+_msdcs.asrcorp.local    Primary            True               False
+0.in-addr.arpa          Primary           False                True
+127.in-addr.arpa        Primary           False                True
+20.168.192.in-addr.arpa Primary            True                True
+255.in-addr.arpa        Primary           False                True
+asrcorp.local           Primary            True               False
+
+
+=== Redirecteurs DNS ===
+Redirecteur : 8.8.8.8
+Redirecteur : 1.1.1.1
+
+=== Tests de resolution DNS ===
+[OK] Directe : DC01.asrcorp.local -> 192.168.20.10
+[OK] Inverse : 192.168.20.10 -> DC01.asrcorp.local
+[OK] SRV : _ldap._tcp.dc._msdcs.asrcorp.local
+[OK] SRV : _kerberos._tcp.asrcorp.local
+
+Name                               NameTarget         Port
+----                               ----------         ----
+_ldap._tcp.dc._msdcs.asrcorp.local dc01.asrcorp.local  389
+dc01.asrcorp.local
+
+
+=== dcdiag /v (resultat complet dans C:\Logs\dcdiag_phase2.txt) ===
+......................... DC01 passed test Connectivity
+......................... DC01 passed test Advertising
+......................... DC01 passed test FrsEvent
+......................... DC01 failed test DFSREvent
+......................... DC01 passed test SysVolCheck
+......................... DC01 passed test KccEvent
+......................... DC01 passed test KnowsOfRoleHolders
+......................... DC01 passed test MachineAccount
+......................... DC01 passed test NCSecDesc
+......................... DC01 passed test NetLogons
+......................... DC01 passed test ObjectsReplicated
+......................... DC01 passed test Replications
+......................... DC01 passed test RidManager
+......................... DC01 passed test Services
+......................... DC01 passed test SystemLog
+......................... DC01 passed test VerifyReferences
+......................... ForestDnsZones passed test CheckSDRefDom
+......................... ForestDnsZones passed test
+......................... DomainDnsZones passed test CheckSDRefDom
+......................... DomainDnsZones passed test
+......................... Schema passed test CheckSDRefDom
+......................... Schema passed test CrossRefValidation
+......................... Configuration passed test CheckSDRefDom
+......................... Configuration passed test CrossRefValidation
+......................... asrcorp passed test CheckSDRefDom
+......................... asrcorp passed test CrossRefValidation
+......................... asrcorp.local passed test LocatorCheck
+......................... asrcorp.local passed test Intersite
+**********************
+Windows PowerShell transcript end
+End time: 20261119201543
+**********************
