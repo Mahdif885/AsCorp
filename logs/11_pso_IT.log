@@ -1,0 +1,59 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206133630
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 5656
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\11_pso_IT.log
+
+=== 1. Strategie de mot de passe affinee PSO_IT_14car ===
+PSO_IT_14car creee
+
+=== 2. Application au groupe GG_IT ===
+PSO_IT_14car appliquee a GG_IT
+
+=== Recapitulatif : PSO ===
+
+
+Name                 : PSO_IT_14car
+Precedence           : 10
+MinPasswordLength    : 14
+ComplexityEnabled    : True
+PasswordHistoryCount : 10
+MaxPasswordAge       : 90.00:00:00
+LockoutThreshold     : 3
+LockoutDuration      : 00:30:00
+AppliesTo            : {CN=GG_IT,OU=Groupes,DC=asrcorp,DC=local}
+
+
+
+=== Strategie effective par utilisateur ===
+k.benali   : PSO_IT_14car (14 caracteres)
+c.dubois   : strategie du domaine (10 caracteres)
+
+=== Essai : mot de passe de 12 caracteres pour k.benali ===
+PS>TerminatingError(Set-ADAccountPassword): "The password does not meet the length, complexity, or history requirement of the domain."
+Refuse comme attendu : The password does not meet the length, complexity, or history requirement of the domain.
+
+=== Controles ===
+[OK] PSO de 14 caracteres avec verrouillage a 3 echecs
+[OK] PSO appliquee a GG_IT (groupe, jamais un utilisateur nominatif)
+[OK] k.benali (IT) soumis a PSO_IT_14car
+[OK] c.dubois (Comptabilite) reste sous la strategie du domaine
+[OK] Mot de passe de 12 caracteres refuse pour k.benali
+**********************
+Windows PowerShell transcript end
+End time: 20261206133632
+**********************

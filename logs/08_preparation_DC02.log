@@ -1,0 +1,34 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261204043217
+Username: WIN-EDC3BOGBFHN\Administrator
+RunAs User: WIN-EDC3BOGBFHN\Administrator
+Configuration Name: 
+Machine: WIN-EDC3BOGBFHN (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4496
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\08_preparation_DC02.log
+Lecteur optique deplace sur R:
+IP 192.168.20.11/24, passerelle 192.168.20.1, DNS 192.168.20.10 sur 'Ethernet'
+Fuseau horaire : (UTC+01:00) West Central Africa ; Bureau a distance active
+
+=== Joignabilite de DC01 et du domaine ===
+[OK] DC01 joignable (ping 192.168.20.10)
+[OK] Resolution DC01.asrcorp.local -> 192.168.20.10
+[OK] SRV _ldap._tcp.dc._msdcs.asrcorp.local resolu
+
+=== Synchronisation de l'horloge sur DC01 ===
+[OK] Ecart d'horloge avec DC01 = 1.10164 s (limite 300 s)
+**********************
+Windows PowerShell transcript end
+End time: 20261204133249
+**********************

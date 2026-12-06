@@ -1,0 +1,101 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261204184354
+Username: ASRCORP\Administrator
+RunAs User: ASRCORP\Administrator
+Configuration Name: 
+Machine: DC02 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 3920
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\10_verification_DC02.log
+
+=== 1. Services et partages de DC02 ===
+[OK] Service NTDS : Running
+[OK] Service DNS : Running
+[OK] Service Netlogon : Running
+[OK] Service Kdc : Running
+[OK] Service DFSR : Running
+[OK] Partage SYSVOL sur DC02
+[OK] Partage NETLOGON sur DC02
+
+=== 2. DNS client : soi-meme d'abord, l'autre controleur ensuite ===
+DC02 : DNS 192.168.20.11, 192.168.20.10
+DC01 : DNS 192.168.20.10, 192.168.20.11
+
+=== 3. Redirecteurs et enregistrement inverse de DC02 ===
+Redirecteurs de DC02 : 8.8.8.8, 1.1.1.1
+PTR 192.168.20.11 deja present
+
+=== 4. Option DHCP 006 (serveurs DNS distribues aux postes) ===
+Option 006 : 192.168.20.10, 192.168.20.11
+
+=== 5. Replication : ecriture sur DC02, lecture sur DC01 ===
+Compte test.replication cree sur DC02
+[OK] Compte test.replication cree sur DC02 visible sur DC01
+Compte test.replication supprime (la suppression est elle aussi repliquee)
+
+=== repadmin /replsummary ===
+Replication Summary Start Time: 2026-12-04 18:45:20
+
+Beginning data collection for replication summary, this may take awhile:
+  .....
+
+
+Source DSA          largest delta    fails/total %%   error
+ DC01                      15m:04s    0 /   5    0
+ DC02                         :16s    0 /   5    0
+
+
+Destination DSA     largest delta    fails/total %%   error
+ DC01                         :01s    0 /   5    0
+ DC02                      15m:04s    0 /   5    0
+=== Controleurs de domaine ===
+
+Name IPv4Address   IsGlobalCatalog Site                    OperatingSystem
+---- -----------   --------------- ----                    ---------------
+DC01 192.168.20.10            True Default-First-Site-Name Windows Server 2022 Standard Evaluation
+DC02 192.168.20.11            True Default-First-Site-Name Windows Server 2022 Standard Evaluation
+
+
+=== Roles FSMO (netdom query fsmo) ===
+Schema master               DC01.asrcorp.local
+Domain naming master        DC01.asrcorp.local
+PDC                         DC01.asrcorp.local
+RID pool manager            DC01.asrcorp.local
+Infrastructure master       DC01.asrcorp.local
+The command completed successfully.
+
+=== Zones DNS presentes sur DC02 ===
+
+ZoneName                ZoneType IsDsIntegrated
+--------                -------- --------------
+_msdcs.asrcorp.local    Primary            True
+20.168.192.in-addr.arpa Primary            True
+asrcorp.local           Primary            True
+
+
+=== dcdiag /q sur DC02 (complet dans C:\Logs\dcdiag_DC02.txt) ===
+         There are warning or error events within the last 24 hours after the SYSVOL has been shared.  Failing SYSVOL replication problems may cause Group Policy problems.
+         ......................... DC02 failed test DFSREvent
+
+=== Controles ===
+[OK] 2 controleurs de domaine, tous deux catalogue global
+[OK] Aucun echec de replication (repadmin /showrepl)
+[OK] Zone asrcorp.local et zone inverse repliquees sur DC02
+[OK] DC02 repond en DNS : DC01.asrcorp.local -> 192.168.20.10
+[OK] GPO repliquees dans le SYSVOL de DC02 (meme nombre que sur DC01)
+[OK] Fond d'ecran et package 7-Zip presents dans NETLOGON de DC02
+[OK] Option DHCP 006 = 192.168.20.10, 192.168.20.11
+**********************
+Windows PowerShell transcript end
+End time: 20261204184532
+**********************

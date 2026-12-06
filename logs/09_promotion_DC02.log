@@ -1,0 +1,156 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261204180941
+Username: DC02\Administrator
+RunAs User: DC02\Administrator
+Configuration Name: 
+Machine: DC02 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4284
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\09_promotion_DC02.log
+
+=== 1. Prerequis ===
+[OK] Nom du serveur = DC02
+[OK] Adresse 192.168.20.11 statique
+[OK] DNS de la carte = 192.168.20.10 (DC01)
+[OK] DC01 joignable (ping 192.168.20.10)
+[OK] SRV _ldap._tcp.dc._msdcs.asrcorp.local resolu
+[OK] Ecart d'horloge avec DC01 = -1.2315716 s (limite 300 s)
+
+=== 2. Installation du role AD DS ===
+Installation AD DS : Success
+
+=== 3. Identifiants ===
+Fenetre 1 : mot de passe de ASRCORP\Administrator (compte du domaine, celui de DC01).
+Mot de passe DSRM de DC02 (mode de restauration). Peut etre le meme que celui de DC01 ; a noter dans le fichier d'identifiants.
+
+=== 4. Test-ADDSDomainControllerInstallation ===
+
+ Status Message
+ ------ -------
+Success Test VerifyAdminTrustedForDelegation completed successfully
+Success Test VerifyADPrepPrerequisites completed successfully
+  Error Verification of prerequisites for Domain Controller promotion failed. The Directory Services Restore Mode
+        password does not meet the minimum password length requirement of the password policy. Supply a longer
+        password.
+
+Success Test VerifyOutboundReplicationEnabled completed successfully
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261204181905
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261204181954
+Username: DC02\Administrator
+RunAs User: DC02\Administrator
+Configuration Name: 
+Machine: DC02 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4284
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\09_promotion_DC02.log
+
+=== 1. Prerequis ===
+[OK] Nom du serveur = DC02
+[OK] Adresse 192.168.20.11 statique
+[OK] DNS de la carte = 192.168.20.10 (DC01)
+[OK] DC01 joignable (ping 192.168.20.10)
+[OK] SRV _ldap._tcp.dc._msdcs.asrcorp.local resolu
+[OK] Ecart d'horloge avec DC01 = 1.8627355 s (limite 300 s)
+
+=== 2. Installation du role AD DS ===
+Installation AD DS : NoChangeNeeded
+
+=== 3. Identifiants ===
+Fenetre 1 : mot de passe de ASRCORP\Administrator (compte du domaine, celui de DC01).
+Mot de passe DSRM de DC02 (mode de restauration). Peut etre le meme que celui de DC01 ; a noter dans le fichier d'identifiants.
+
+=== 4. Test-ADDSDomainControllerInstallation ===
+
+ Status Message
+ ------ -------
+Success Test VerifyAdminTrustedForDelegation completed successfully
+Success Test VerifyADPrepPrerequisites completed successfully
+  Error Verification of prerequisites for Domain Controller promotion failed. The Directory Services Restore Mode
+        password does not meet the minimum password length requirement of the password policy. Supply a longer
+        password.
+
+Success Test VerifyOutboundReplicationEnabled completed successfully
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261204182057
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261204182133
+Username: DC02\Administrator
+RunAs User: DC02\Administrator
+Configuration Name: 
+Machine: DC02 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4284
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Logs\09_promotion_DC02.log
+
+=== 1. Prerequis ===
+[OK] Nom du serveur = DC02
+[OK] Adresse 192.168.20.11 statique
+[OK] DNS de la carte = 192.168.20.10 (DC01)
+[OK] DC01 joignable (ping 192.168.20.10)
+[OK] SRV _ldap._tcp.dc._msdcs.asrcorp.local resolu
+[OK] Ecart d'horloge avec DC01 = -7.7466727 s (limite 300 s)
+
+=== 2. Installation du role AD DS ===
+Installation AD DS : NoChangeNeeded
+
+=== 3. Identifiants ===
+Fenetre 1 : mot de passe de ASRCORP\Administrator (compte du domaine, celui de DC01).
+Mot de passe DSRM de DC02 (mode de restauration). Peut etre le meme que celui de DC01 ; a noter dans le fichier d'identifiants.
+
+=== 4. Test-ADDSDomainControllerInstallation ===
+
+ Status Message
+ ------ -------
+Success Test VerifyAdminTrustedForDelegation completed successfully
+Success Test VerifyADPrepPrerequisites completed successfully
+Success Operation completed successfully
+Success Test VerifyOutboundReplicationEnabled completed successfully
+
+
+[OK] Prerequis de promotion valides
+
+=== 5. Promotion de DC02 (10 a 20 minutes, redemarrage automatique) ===
+**********************
+Windows PowerShell transcript end
+End time: 20261204182230
+**********************
